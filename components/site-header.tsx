@@ -17,6 +17,7 @@ export function SiteHeader() {
   const [mobileInd, setMobileInd] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const fromMenu = useRef(false);
 
   // Close menus whenever the route changes.
   const [lastPath, setLastPath] = useState(pathname);
@@ -24,7 +25,27 @@ export function SiteHeader() {
     setLastPath(pathname);
     setOpen(false);
     setMega(false);
+    setMobileInd(false);
   }
+
+  // A page opened from a menu always starts at the top, without a smooth-scroll animation.
+  useEffect(() => {
+    if (!fromMenu.current) return;
+    fromMenu.current = false;
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [pathname]);
+
+  /** Close menus the moment a link inside them is tapped, before the next page loads. */
+  const onMenuClick = (e: React.MouseEvent) => {
+    const a = (e.target as HTMLElement).closest("a");
+    if (!a) return;
+    const href = a.getAttribute("href") ?? "";
+    if (href.startsWith("/") && !href.includes("#")) fromMenu.current = true;
+    document.documentElement.style.overflow = "";
+    setOpen(false);
+    setMega(false);
+    setMobileInd(false);
+  };
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -134,19 +155,24 @@ export function SiteHeader() {
       </div>
 
       {/* Desktop industries mega menu: a floating panel with its own tint, over a dimmed page */}
-      {mega && (
-        <div
-          aria-hidden
-          onClick={() => setMega(false)}
-          className="fixed inset-x-0 top-20 hidden h-[calc(100dvh-5rem)] bg-brand-950/25 backdrop-blur-[2px] lg:block"
-        />
-      )}
+      <div
+        aria-hidden
+        onClick={() => setMega(false)}
+        className={cn(
+          "fixed inset-x-0 top-20 hidden h-[calc(100dvh-5rem)] bg-brand-950/25 backdrop-blur-[2px] transition-opacity duration-200 lg:block",
+          mega ? "opacity-100" : "pointer-events-none opacity-0",
+        )}
+      />
       <div
         id="industries-menu"
-        hidden={!mega}
+        inert={!mega}
         onMouseEnter={openMega}
         onMouseLeave={closeMegaSoon}
-        className="absolute inset-x-0 top-full hidden px-6 pt-3 lg:block"
+        onClick={onMenuClick}
+        className={cn(
+          "absolute inset-x-0 top-full hidden px-6 pt-3 transition duration-200 ease-out lg:block",
+          mega ? "visible translate-y-0 opacity-100" : "pointer-events-none invisible -translate-y-2 opacity-0",
+        )}
       >
         <div className="mx-auto max-w-7xl overflow-hidden rounded-3xl border border-brand-200 bg-brand-50 shadow-[0_30px_80px_-20px_rgba(14,12,38,0.45)] ring-1 ring-white/60">
           <div aria-hidden className="h-1.5 bg-gradient-to-r from-brand-600 via-lime-400 to-signal-500" />
@@ -188,7 +214,15 @@ export function SiteHeader() {
       </div>
 
       {/* Mobile menu */}
-      <div id="mobile-menu" hidden={!open} className="fixed inset-x-0 top-16 h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain bg-white lg:hidden">
+      <div
+        id="mobile-menu"
+        inert={!open}
+        onClick={onMenuClick}
+        className={cn(
+          "fixed inset-x-0 top-16 h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain bg-white transition duration-200 ease-out lg:hidden",
+          open ? "visible translate-y-0 opacity-100" : "pointer-events-none invisible -translate-y-3 opacity-0",
+        )}
+      >
         <nav aria-label="Mobile" className="px-4 pt-4 pb-32">
           <ul className="divide-y divide-steel-100 border-y border-steel-100">
             <li>
@@ -206,10 +240,16 @@ export function SiteHeader() {
                     className="flex w-full items-center justify-between py-4 font-display text-2xl font-semibold text-brand-950"
                   >
                     {item.label}
-                    <ChevronDown className={cn("size-5 text-steel-400 transition", mobileInd && "rotate-180")} aria-hidden />
+                    <ChevronDown className={cn("size-5 text-steel-400 transition duration-200", mobileInd && "rotate-180")} aria-hidden />
                   </button>
-                  {mobileInd && (
-                    <ul className="mb-4 grid gap-1">
+                  <div
+                    inert={!mobileInd}
+                    className={cn(
+                      "grid transition-[grid-template-rows,opacity] duration-200 ease-out",
+                      mobileInd ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
+                    )}
+                  >
+                    <ul className="mb-4 grid min-h-0 gap-1 overflow-hidden">
                       <li>
                         <Link href="/industries" className="flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-semibold text-brand-600">
                           All industries <ArrowRight className="size-4" aria-hidden />
@@ -230,7 +270,7 @@ export function SiteHeader() {
                         );
                       })}
                     </ul>
-                  )}
+                  </div>
                 </li>
               ) : (
                 <li key={item.href}>
