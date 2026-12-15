@@ -138,7 +138,7 @@ export function SiteHeader() {
         <div
           aria-hidden
           onClick={() => setMega(false)}
-          className="fixed inset-x-0 top-20 bottom-0 hidden bg-brand-950/25 backdrop-blur-[2px] lg:block"
+          className="fixed inset-x-0 top-20 hidden h-[calc(100dvh-5rem)] bg-brand-950/25 backdrop-blur-[2px] lg:block"
         />
       )}
       <div
@@ -188,7 +188,7 @@ export function SiteHeader() {
       </div>
 
       {/* Mobile menu */}
-      <div id="mobile-menu" hidden={!open} className="fixed inset-x-0 top-16 bottom-0 overflow-y-auto bg-white lg:hidden">
+      <div id="mobile-menu" hidden={!open} className="fixed inset-x-0 top-16 h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain bg-white lg:hidden">
         <nav aria-label="Mobile" className="px-4 pt-4 pb-32">
           <ul className="divide-y divide-steel-100 border-y border-steel-100">
             <li>
