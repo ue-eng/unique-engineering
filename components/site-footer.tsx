@@ -2,16 +2,16 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
 import { industries } from "@/content/industries";
-import { site, whatsappLink } from "@/lib/site";
+import { homeOnlyPreview, site, whatsappLink } from "@/lib/site";
 import { WhatsAppIcon } from "./icons";
 import { Container } from "./ui";
 
 /** A short, balanced set for the footer; the full list lives on /industries. */
 const footerIndustrySlugs = [
-  "energy-electrical",
+  "hydro-power",
   "oil-gas",
-  "chemical-process",
   "pharmaceutical",
+  "aerospace",
   "defence",
 ];
 const footerIndustries = footerIndustrySlugs
@@ -89,7 +89,7 @@ export function SiteFooter() {
         </div>
 
         {/* Link columns: equal lengths */}
-        <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 lg:col-span-8 lg:pl-6">
+        <div className={homeOnlyPreview ? "hidden" : "grid grid-cols-2 gap-10 sm:grid-cols-3 lg:col-span-8 lg:pl-6"}>
           <Column title="Company">
             {company.map((item) => (
               <li key={item.href}>
@@ -133,7 +133,8 @@ export function SiteFooter() {
       <div className="border-t border-brand-100">
         <Container className="flex flex-col gap-2 py-6 text-xs text-steel-500 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {site.name}, Vadodara, India. All rights reserved. <Link href="/contact" className="hover:text-brand-700">Contact us</Link>
+            © {site.name}, Vadodara, India. All rights reserved.{" "}
+            {homeOnlyPreview ? null : <Link href="/contact" className="hover:text-brand-700">Contact us</Link>}
           </p>
           <p className="font-mono">{site.hours}</p>
         </Container>

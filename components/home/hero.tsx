@@ -1,90 +1,106 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Clock, FileText, Ship } from "lucide-react";
-import { stock } from "@/content/stock";
-import { WhatsAppIcon } from "@/components/icons";
-import { ButtonLink, Container } from "@/components/ui";
+import { ArrowUpRight, ChevronDown, Clock, FileText, Ship } from "lucide-react";
+import heroImg from "@/assets/home/hero-cutting.jpg";
+import welding from "@/assets/home/welding.jpg";
+import shredder from "@/assets/work/crusher-shredder.webp";
+import { parts } from "@/content/stock";
+import { Container } from "@/components/ui";
 import { whatsappLink } from "@/lib/site";
+import { FixedBackdrop } from "./fixed-backdrop";
+import { PillLink } from "./kit";
+
+// Illustrative stock photography (Unsplash licence). Our own jobs are shown with our own photos in "Selected work".
+const segments = [
+  { href: "/capabilities", label: "Fabrication & machining", img: welding, alt: "Welder at work with sparks" },
+  { href: "/heatsinks", label: "Heatsinks", img: parts.heatsink.src, alt: parts.heatsink.alt },
+  { href: "/crusher-machines", label: "Crusher machines", img: shredder, alt: "Two-shaft scrap shredder" },
+];
 
 export function Hero() {
   return (
-    <section className="relative isolate overflow-hidden bg-gradient-to-b from-brand-50 via-white to-white">
-      <div aria-hidden className="bg-graph absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_at_top_left,#000_35%,transparent_80%)]" />
-      <div aria-hidden className="absolute -top-40 -right-32 -z-10 size-[38rem] rounded-full bg-lime-300/30 blur-3xl" />
-      <div aria-hidden className="absolute top-1/2 -left-40 -z-10 size-[28rem] rounded-full bg-brand-200/40 blur-3xl" />
-
-      <Container className="grid items-center gap-12 pt-10 pb-16 sm:pt-14 lg:min-h-[calc(100svh-5rem)] lg:grid-cols-12 lg:gap-10 lg:py-20">
-        <div className="animate-rise lg:col-span-7">
-          <p className="inline-flex items-center gap-2 rounded-full border border-steel-200 bg-white/80 px-3 py-1.5 font-mono text-[11px] tracking-[0.14em] text-brand-700 uppercase shadow-sm backdrop-blur">
-            <span className="size-1.5 rounded-full bg-signal-500" />
+    <FixedBackdrop
+      src={heroImg}
+      alt="Steel sections being cut, with a shower of sparks"
+      preload
+      position="60% 55%"
+      overlay={
+        <>
+          <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/40 to-ink/20" />
+          <div className="absolute inset-0 bg-gradient-to-r from-ink/70 via-ink/20 to-transparent" />
+        </>
+      }
+    >
+      <div className="flex min-h-[calc(100svh-4rem)] flex-col justify-end lg:min-h-[calc(100svh-5rem)]">
+        <Container className="pt-24 pb-8 sm:pb-12 lg:pb-14">
+          <p className="inline-flex animate-rise items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-[10px] font-bold tracking-[0.12em] text-white uppercase backdrop-blur-md sm:text-[11px] sm:tracking-[0.18em]">
+            <span className="size-1.5 rounded-full bg-lime-400" />
             Build-to-print manufacturer · Vadodara, India
           </p>
 
-          <h1 className="mt-6 font-display text-[2.6rem] leading-[1.02] font-semibold tracking-tight text-balance text-brand-950 sm:text-6xl lg:text-7xl">
-            Your drawing, <span className="text-brand-600">made precisely</span> in India.
+          <h1 className="mt-6 animate-rise font-display text-[2.6rem] leading-[0.95] font-extrabold tracking-[-0.03em] text-white uppercase [animation-delay:80ms] sm:text-7xl lg:text-[5.25rem] xl:text-[6rem]">
+            Built to your drawing.
+            <span className="block text-lime-400">Made precisely in India.</span>
           </h1>
 
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-steel-600 sm:text-lg">
-            Fabrication, CNC machining, heatsinks, scrap crushers and special-purpose machines for power, process and
-            manufacturing industries. One accountable supplier from raw material to export crate.
-          </p>
+          <div className="mt-8 grid animate-rise gap-8 [animation-delay:160ms] lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-6">
+              <p className="max-w-xl text-base leading-relaxed font-medium text-white/85 sm:text-lg">
+                Fabrication, CNC machining, heatsinks, scrap crushers and special-purpose machines. One accountable
+                supplier from raw material to export crate.
+              </p>
+              <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+                <PillLink href={whatsappLink()} tone="light">
+                  Send your drawing
+                </PillLink>
+                <Link
+                  href="#segments"
+                  className="inline-flex h-13 items-center justify-center rounded-full border-2 border-white/40 px-6 text-[15px] font-bold text-white transition hover:border-white hover:bg-white/10"
+                >
+                  Explore what we make
+                </Link>
+              </div>
+              <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold text-white/80">
+                <li className="flex items-center gap-2">
+                  <FileText className="size-4 text-lime-400" aria-hidden /> PDF, STEP, DWG, DXF
+                </li>
+                <li className="flex items-center gap-2">
+                  <Clock className="size-4 text-lime-400" aria-hidden /> Reply in 1 working day
+                </li>
+                <li className="flex items-center gap-2">
+                  <Ship className="size-4 text-lime-400" aria-hidden /> Export packing
+                </li>
+              </ul>
+            </div>
 
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <ButtonLink href={whatsappLink()} size="lg" variant="primary">
-              <WhatsAppIcon className="size-5" />
-              Send your drawing
-            </ButtonLink>
-            <ButtonLink href="/industries" size="lg" variant="ghost" className="bg-white text-brand-950">
-              Explore industries
-              <ArrowRight className="size-4 transition group-hover:translate-x-0.5" aria-hidden />
-            </ButtonLink>
+            <ul className="hidden gap-3 lg:col-span-6 lg:grid lg:grid-cols-3">
+              {segments.map((s) => (
+                <li key={s.href}>
+                  <Link
+                    href={s.href}
+                    className="group block rounded-2xl border border-white/15 bg-white/10 p-2 backdrop-blur-md transition hover:border-white/40 hover:bg-white/15"
+                  >
+                    <div className="relative aspect-[4/3] overflow-hidden rounded-xl">
+                      <Image src={s.img} alt={s.alt} fill sizes="12vw" className="object-cover transition duration-700 group-hover:scale-110" />
+                    </div>
+                    <p className="flex items-center justify-between gap-2 px-1.5 pt-2.5 pb-1 text-sm font-bold text-white">
+                      {s.label}
+                      <ArrowUpRight className="size-4 shrink-0 text-lime-400 transition group-hover:rotate-45" aria-hidden />
+                    </p>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
 
-          <ul className="mt-10 grid grid-cols-1 gap-3 text-sm text-steel-700 sm:grid-cols-3 sm:gap-4">
-            <li className="flex items-center gap-2.5">
-              <FileText className="size-4 shrink-0 text-signal-500" aria-hidden /> PDF, STEP, DWG, DXF
-            </li>
-            <li className="flex items-center gap-2.5">
-              <Clock className="size-4 shrink-0 text-signal-500" aria-hidden /> Reply in 1 working day
-            </li>
-            <li className="flex items-center gap-2.5">
-              <Ship className="size-4 shrink-0 text-signal-500" aria-hidden /> Export packing
-            </li>
-          </ul>
-        </div>
-
-        {/* Feature card: drawing to finished part (illustrative photo; our own work is on /work) */}
-        <div className="relative lg:col-span-5">
-          <div aria-hidden className="absolute -right-3 -bottom-3 -z-10 h-3/4 w-3/4 rounded-[2rem] bg-lime-400 sm:-right-4 sm:-bottom-4" />
-          <Link
-            href="/capabilities"
-            className="group block overflow-hidden rounded-[2rem] border border-steel-200 bg-white p-2 shadow-2xl shadow-brand-950/10 transition hover:border-brand-300"
+          <a
+            href="#who-we-are"
+            className="mt-10 hidden items-center gap-2 text-xs font-bold tracking-[0.2em] text-white/70 uppercase transition hover:text-white lg:inline-flex"
           >
-            <div className="relative aspect-[4/3] overflow-hidden rounded-3xl">
-              <Image
-                src={stock.blueprint.src}
-                alt={stock.blueprint.alt}
-                fill
-                priority
-                sizes="(min-width: 1024px) 38vw, 100vw"
-                className="object-cover transition duration-700 group-hover:scale-105"
-              />
-              <span className="absolute top-3 left-3 rounded-full bg-signal-500 px-2.5 py-1 font-mono text-[10px] tracking-[0.12em] text-white uppercase">
-                Made to your drawing
-              </span>
-            </div>
-            <div className="flex items-center justify-between gap-4 p-4">
-              <div>
-                <p className="font-mono text-[10px] tracking-[0.14em] text-signal-600 uppercase">Drawing to finished part</p>
-                <p className="mt-1 font-semibold text-brand-950">Cutting, machining, welding, finishing and checks from one supplier</p>
-              </div>
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-brand-600 text-white transition group-hover:translate-x-0.5">
-                <ArrowRight className="size-4" aria-hidden />
-              </span>
-            </div>
-          </Link>
-        </div>
-      </Container>
-    </section>
+            <ChevronDown className="size-4 animate-bounce" aria-hidden /> Scroll to explore
+          </a>
+        </Container>
+      </div>
+    </FixedBackdrop>
   );
 }

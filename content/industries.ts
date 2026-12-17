@@ -341,7 +341,23 @@ const merged = [...coreIndustries, ...extraIndustries].map((i) =>
   extraComponents[i.slug] ? { ...i, components: [...(i.components ?? []), ...extraComponents[i.slug]] } : i,
 );
 
-export const industries: Industry[] = [...merged].sort(
+// Removed from the website at Siraj bhai's request (Dec 2026). The content stays above so any of them can be
+// brought back by deleting its slug from this list. Their pages now return 404.
+const hiddenIndustries = new Set([
+  "energy-electrical",
+  "heat-exchange-cooling",
+  "construction-equipment",
+  "agricultural-machinery",
+  "bearings-transmission",
+  "home-appliances",
+  "fasteners",
+  "chemical-process",
+  "engines-gensets",
+  "marine",
+  "machine-tools",
+]);
+
+export const industries: Industry[] = merged.filter((i) => !hiddenIndustries.has(i.slug)).sort(
   (a, b) => (industryOrder.indexOf(a.slug) + 1 || 999) - (industryOrder.indexOf(b.slug) + 1 || 999),
 );
 

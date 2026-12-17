@@ -1,25 +1,31 @@
 import { Hero } from "@/components/home/hero";
-import { ProofStrip } from "@/components/home/proof-strip";
-import { Capabilities } from "@/components/home/capabilities";
+import { Intro } from "@/components/home/intro";
+import { Ribbon } from "@/components/home/ribbon";
+import { Segments } from "@/components/home/segments";
 import { Heatsinks } from "@/components/home/heatsinks";
 import { Industries } from "@/components/home/industries";
 import { FeaturedWork } from "@/components/home/featured-work";
-import { Process } from "@/components/home/process";
+import { Steps } from "@/components/home/steps";
 import { GlobalBuyers } from "@/components/home/global-buyers";
-import { CtaBand } from "@/components/home/cta-band";
+import { HomeCta } from "@/components/home/cta-home";
+import { ExportBand } from "@/components/home/export";
+import { ScrollReveal } from "@/components/home/scroll-reveal";
 
 export default function Home() {
   return (
-    <>
+    <div className="bg-paper">
       <Hero />
-      <ProofStrip />
-      <Capabilities />
+      <Intro />
+      <Ribbon />
+      <Segments />
       <Heatsinks />
       <Industries />
+      <ExportBand />
       <FeaturedWork />
-      <Process />
+      <Steps />
       <GlobalBuyers />
-      <CtaBand />
-    </>
+      <HomeCta />
+      <ScrollReveal />
+    </div>
   );
 }

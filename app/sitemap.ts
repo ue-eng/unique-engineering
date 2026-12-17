@@ -1,8 +1,9 @@
 import type { MetadataRoute } from "next";
 import { industries } from "@/content/industries";
-import { site } from "@/lib/site";
+import { homeOnlyPreview, site } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  if (homeOnlyPreview) return [{ url: site.url, changeFrequency: "monthly", priority: 1 }];
   const pages = [
     "",
     "/about",

@@ -27,6 +27,13 @@ export const site = {
   replyPromise: "We reply to every enquiry within one working day.",
 } as const;
 
+/**
+ * Home-only preview while the client approves the new theme (Dec 2026).
+ * true: every other page redirects to the home page (proxy.ts) and the header/footer page links are hidden.
+ * Set to false to bring the whole site back.
+ */
+export const homeOnlyPreview = true;
+
 export const whatsappLink = (text = "Hello Unique Engineers, I would like a quote for a part. I can share the drawing.") =>
   `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
 

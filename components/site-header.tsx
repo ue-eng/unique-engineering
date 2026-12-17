@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight, ChevronDown, Mail, Menu, Phone, X, FileUp } from "lucide-react";
 import { industries } from "@/content/industries";
-import { mailtoQuote, moreNav, nav, site, whatsappLink } from "@/lib/site";
+import { homeOnlyPreview, mailtoQuote, moreNav, nav, site, whatsappLink } from "@/lib/site";
 import { WhatsAppIcon, industryIcons } from "./icons";
 import { cn } from "./ui";
 
@@ -88,8 +88,10 @@ export function SiteHeader() {
       className={cn(
         "sticky top-0 z-50 transition-[background-color,box-shadow] duration-300",
         scrolled || open || mega
-          ? "bg-white/95 shadow-[0_1px_0_0_var(--color-steel-200)] backdrop-blur-xl"
-          : "bg-white",
+          ? cn(pathname === "/" ? "bg-paper/95" : "bg-white/95", "shadow-[0_1px_0_0_var(--color-steel-200)] backdrop-blur-xl")
+          : pathname === "/"
+            ? "bg-paper"
+            : "bg-white",
       )}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:h-20 lg:px-8">
@@ -97,7 +99,7 @@ export function SiteHeader() {
           <Image src="/logo-transparent.png" alt={site.name} width={678} height={261} priority className="h-10 w-auto xl:h-12" />
         </Link>
 
-        <nav aria-label="Main" className="hidden lg:block">
+        <nav aria-label="Main" className={homeOnlyPreview ? "hidden" : "hidden lg:block"}>
           <ul className="flex items-center gap-0.5 xl:gap-1">
             {nav.map((item) =>
               item.href === "/industries" ? (
@@ -135,7 +137,8 @@ export function SiteHeader() {
 
         <div className="flex items-center gap-2">
           <Link
-            href="/contact"
+            href={homeOnlyPreview ? whatsappLink() : "/contact"}
+            {...(homeOnlyPreview ? { target: "_blank", rel: "noopener noreferrer" } : {})}
             className="hidden h-11 items-center gap-2 rounded-full bg-brand-600 px-4 text-sm font-semibold whitespace-nowrap text-white transition hover:bg-brand-700 sm:inline-flex xl:px-5"
           >
             Get a quote
@@ -147,7 +150,10 @@ export function SiteHeader() {
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}
-            className="inline-flex size-11 items-center justify-center rounded-full border border-steel-200 text-brand-950 transition hover:bg-steel-100 lg:hidden"
+            className={cn(
+              "size-11 items-center justify-center rounded-full border border-steel-200 text-brand-950 transition hover:bg-steel-100 lg:hidden",
+              homeOnlyPreview ? "hidden" : "inline-flex",
+            )}
           >
             {open ? <X className="size-5" /> : <Menu className="size-5" />}
           </button>

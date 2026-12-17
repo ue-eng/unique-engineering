@@ -4,7 +4,7 @@
    indigo #3A3184, lime #AACB1C, orange #EE7D22 */
 @theme {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-archivo), var(--font-inter), ui-sans-serif, sans-serif;
+  --font-display: var(--font-display-face), var(--font-inter), ui-sans-serif, sans-serif;
   --font-mono: var(--font-mono-face), ui-monospace, SFMono-Regular, monospace;
 
   --color-brand-50: #f1f0fa;
@@ -39,9 +39,21 @@
   --color-steel-800: #232836;
   --color-steel-900: #141824;
 
+  /* White "paper", light-grey alternates and near-black "ink" for the bold home page look */
+  --color-paper: #ffffff;
+  --color-paper-2: #f3f4f6;
+  --color-paper-3: #e5e7eb;
+  --color-ink: #121019;
+
   --animate-marquee: marquee 60s linear infinite;
   --animate-rise: rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-draw: draw 2.4s ease-out both;
+  --animate-settle: settle 2.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @keyframes settle {
+    from { transform: scale(1.08); }
+    to { transform: scale(1); }
+  }
 
   @keyframes marquee {
     from { transform: translateX(0); }
@@ -97,6 +109,26 @@ body {
     linear-gradient(90deg, var(--color-steel-100) 1px, transparent 1px);
   background-size: 32px 32px;
 }
+
+/* Dotted engineering paper, as on the off-white home page */
+.bg-dots {
+  background-image: radial-gradient(rgba(18, 16, 25, 0.1) 1px, transparent 1.2px);
+  background-size: 22px 22px;
+}
+
+/* Scroll reveal (components/home/scroll-reveal.tsx) */
+.reveal-ready :is([data-reveal], [data-reveal-stagger] > *):not([data-revealed]) {
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal-ready :is([data-reveal], [data-reveal-stagger] > *):not([data-shown]) {
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+/* Hollow display lettering */
+
 
 .no-scrollbar {
   scrollbar-width: none;

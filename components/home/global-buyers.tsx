@@ -1,7 +1,8 @@
 import Image from "next/image";
 import { Clock, Languages, Lock, Ship } from "lucide-react";
-import { footprint, inspectionHighlights } from "@/content/work";
-import { Container, SectionHeading } from "@/components/ui";
+import { inspectionHighlights } from "@/content/work";
+import { Container } from "@/components/ui";
+import { BigTitle, Kicker } from "./kit";
 
 // CONFIRM: shipping terms and confidentiality wording with Siraj bhai.
 const reasons = [
@@ -29,74 +30,54 @@ const reasons = [
 
 export function GlobalBuyers() {
   return (
-    <section id="global" className="relative isolate overflow-hidden bg-brand-50/60 py-20 text-brand-950 sm:py-24 lg:py-32">
-      <div aria-hidden className="bg-graph absolute inset-0 -z-10 opacity-60" />
-      <div aria-hidden className="absolute -top-32 left-1/3 -z-10 size-[32rem] rounded-full bg-lime-300/30 blur-3xl" />
-      <Container>
-        <SectionHeading
-          eyebrow="For buyers outside India"
-          title={
-            <>
+    <section id="global" className="relative isolate overflow-hidden bg-paper-2 py-20 text-ink sm:py-24 lg:py-28">
+      <div aria-hidden className="bg-dots absolute inset-0 -z-10 opacity-60 [mask-image:linear-gradient(to_bottom,#000,transparent_70%)]" />
+            <Container>
+        <div data-reveal className="grid gap-6 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-8">
+            <Kicker>For buyers outside India</Kicker>
+            <BigTitle>
               Built in India. <span className="text-brand-600">Ready for buyers abroad.</span>
-            </>
-          }
-          intro="Working with a supplier in another country should feel as easy as one down the road. Here is how we make that happen."
-        />
+            </BigTitle>
+          </div>
+          <p className="text-base font-medium text-steel-600 lg:col-span-4">
+            Working with a supplier in another country should feel as easy as one down the road. Here is how we make that
+            happen.
+          </p>
+        </div>
 
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">
+        <div data-reveal-stagger className="mt-12 grid gap-4 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">
           {reasons.map(({ icon: Icon, title, text }) => (
-            <div key={title} className="rounded-3xl border border-brand-100 bg-white shadow-sm shadow-brand-950/5 p-6 backdrop-blur-sm">
-              <Icon className="size-6 text-signal-500" aria-hidden />
-              <h3 className="mt-5 font-display text-lg font-semibold">{title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-steel-600">{text}</p>
+            <div key={title} className="rounded-[1.5rem] bg-white p-6 shadow-sm shadow-ink/5 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-ink/10 sm:p-7">
+              <span className="flex size-12 items-center justify-center rounded-2xl bg-ink text-lime-400"><Icon className="size-5" aria-hidden /></span>
+              <h3 className="mt-6 font-display text-xl leading-tight font-extrabold tracking-[-0.01em]">{title}</h3>
+              <p className="mt-2 text-sm leading-relaxed font-medium text-steel-600">{text}</p>
             </div>
           ))}
         </div>
 
-        <div className="mt-4 flex flex-col gap-4 rounded-3xl border border-lime-300 bg-lime-50 p-6 sm:flex-row sm:items-center sm:gap-6 lg:p-8">
-          <span className="font-display text-4xl font-semibold text-brand-600">UK</span>
-          <p className="text-steel-600">
-            <strong className="font-semibold text-brand-950">Buying from the United Kingdom?</strong> The India–UK trade
+        <div className="mt-4 flex flex-col gap-4 rounded-[1.5rem] bg-lime-400 p-6 text-ink sm:flex-row sm:items-center sm:gap-8 lg:p-8">
+          <span className="font-display text-6xl leading-none font-extrabold tracking-[-0.04em]">UK</span>
+          <p className="font-medium text-ink/80">
+            <strong className="font-extrabold text-ink">Buying from the United Kingdom?</strong> The India–UK trade
             agreement, in force since 15 July 2026, removes import duty on many engineering goods that meet its origin
             rules. Ask us about your part.
           </p>
         </div>
 
-        <div className="mt-16 grid gap-10 border-t border-brand-100 pt-12 lg:grid-cols-12 lg:gap-12">
+        <div className="mt-16 grid gap-10 border-t border-ink/10 pt-12 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-5">
-            <h3 className="font-display text-2xl font-semibold">Where our work has gone</h3>
+            <h3 className="font-display text-3xl font-extrabold tracking-[-0.02em] uppercase">Checked before it ships</h3>
             <p className="mt-3 text-sm leading-relaxed text-steel-600">
-              A special-purpose machine exported to Saudi Arabia, and third-party inspection of hydro turbine parts for
-              projects in seven more countries.
-            </p>
-            <ul className="mt-6 flex flex-wrap gap-2">
-              {footprint.map((f) => (
-                <li
-                  key={f.country}
-                  className={
-                    f.role === "Machine exported"
-                      ? "rounded-full bg-signal-500 px-3 py-1.5 text-sm font-medium text-white"
-                      : f.country === "India"
-                        ? "rounded-full bg-lime-400 px-3 py-1.5 text-sm font-medium text-brand-950"
-                        : "rounded-full border border-brand-200 bg-white text-steel-700 px-3 py-1.5 text-sm"
-                  }
-                  title={f.role}
-                >
-                  {f.country}
-                </li>
-              ))}
-            </ul>
-            <p className="mt-4 flex flex-wrap gap-x-5 gap-y-2 font-mono text-[10px] tracking-[0.12em] text-steel-500 uppercase">
-              <span className="flex items-center gap-1.5"><span className="size-2 rounded-full bg-signal-500" /> Exported</span>
-              <span className="flex items-center gap-1.5"><span className="size-2 rounded-full border border-steel-400" /> Inspection</span>
-              <span className="flex items-center gap-1.5"><span className="size-2 rounded-full bg-lime-400" /> Home base</span>
+              Dye penetrant, magnetic particle and dimensional checks, recorded and sent with your parts. We also carry
+              out third-party inspection for hydro turbine projects abroad.
             </p>
           </div>
           <div className="grid grid-cols-3 gap-3 lg:col-span-7">
             {inspectionHighlights.map((p) => (
-              <figure key={p.alt} className="relative aspect-[3/4] overflow-hidden rounded-2xl">
+              <figure key={p.alt} className="relative aspect-[3/4] overflow-hidden rounded-[1.25rem]">
                 <Image src={p.image} alt={p.alt} fill placeholder="blur" sizes="(min-width: 1024px) 18vw, 30vw" className="object-cover" />
-                <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-brand-950/90 to-transparent p-2 pt-8 font-mono text-[9px] tracking-[0.12em] text-lime-400 uppercase sm:p-3 sm:text-[10px]">
+                <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/90 to-transparent p-2 pt-8 font-mono text-[9px] tracking-[0.12em] text-lime-400 uppercase sm:p-3 sm:text-[10px]">
                   Inspected
                 </figcaption>
               </figure>
