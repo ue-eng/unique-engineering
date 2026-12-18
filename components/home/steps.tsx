@@ -45,16 +45,16 @@ export function Steps() {
           {steps.map((s, i) => (
             <li
               key={s.title}
-              className="group relative overflow-hidden rounded-[1.5rem] bg-paper-2 p-6 transition duration-300 hover:bg-lime-400 sm:p-7"
+              className="group relative overflow-hidden rounded-[1.5rem] bg-paper-2 p-6 transition-colors duration-500 hover:bg-ink sm:p-7"
             >
               <span
                 aria-hidden
-                className="block font-display text-7xl leading-none font-extrabold tracking-[-0.05em] text-ink/10 transition group-hover:text-ink"
+                className="block font-display text-7xl leading-none font-extrabold tracking-[-0.05em] text-ink/10 transition-colors duration-500 group-hover:text-white/25"
               >
                 {String(i + 1).padStart(2, "0")}
               </span>
-              <h3 className="mt-6 font-display text-2xl leading-tight font-extrabold tracking-[-0.02em] text-ink">{s.title}</h3>
-              <p className="mt-2 leading-relaxed font-medium text-steel-600 group-hover:text-ink/80">{s.text}</p>
+              <h3 className="mt-6 font-display text-2xl leading-tight font-extrabold tracking-[-0.02em] text-ink transition-colors duration-500 group-hover:text-white">{s.title}</h3>
+              <p className="mt-2 leading-relaxed font-medium text-steel-600 transition-colors duration-500 group-hover:text-white/70">{s.text}</p>
             </li>
           ))}
         </ol>

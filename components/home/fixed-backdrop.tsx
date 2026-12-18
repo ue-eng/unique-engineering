@@ -14,6 +14,7 @@ export function FixedBackdrop({
   position = "50% 50%",
   overlay,
   className,
+  id,
   children,
 }: {
   src: StaticImageData;
@@ -22,10 +23,11 @@ export function FixedBackdrop({
   position?: string;
   overlay?: ReactNode;
   className?: string;
+  id?: string;
   children: ReactNode;
 }) {
   return (
-    <section className={cn("relative [clip-path:inset(0)]", className)}>
+    <section id={id} className={cn("relative [clip-path:inset(0)]", className)}>
       <div aria-hidden={alt === "" ? true : undefined} className="fixed inset-0">
         <Image
           src={src}

@@ -54,6 +54,17 @@ export const nav = [
   { label: "Contact", href: "/contact" },
 ] as const;
 
+/** While only the home page is open, the menu jumps to its sections instead. */
+export const homeNav = [
+  { label: "About", href: "#who-we-are" },
+  { label: "What we make", href: "#segments" },
+  { label: "Heatsinks", href: "#heatsinks" },
+  { label: "Industries", href: "#industries" },
+  { label: "Export", href: "#export" },
+  { label: "Our work", href: "#work" },
+  { label: "Contact", href: "#contact" },
+] as const;
+
 /** Secondary pages: footer, mobile menu and in-page links. */
 export const moreNav = [
   { label: "Special machines", href: "/special-machines" },

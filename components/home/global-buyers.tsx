@@ -49,17 +49,17 @@ export function GlobalBuyers() {
         <div data-reveal-stagger className="mt-12 grid gap-4 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">
           {reasons.map(({ icon: Icon, title, text }) => (
             <div key={title} className="rounded-[1.5rem] bg-white p-6 shadow-sm shadow-ink/5 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-ink/10 sm:p-7">
-              <span className="flex size-12 items-center justify-center rounded-2xl bg-ink text-lime-400"><Icon className="size-5" aria-hidden /></span>
+              <span className="flex size-12 items-center justify-center rounded-2xl bg-brand-600 text-white"><Icon className="size-5" aria-hidden /></span>
               <h3 className="mt-6 font-display text-xl leading-tight font-extrabold tracking-[-0.01em]">{title}</h3>
               <p className="mt-2 text-sm leading-relaxed font-medium text-steel-600">{text}</p>
             </div>
           ))}
         </div>
 
-        <div className="mt-4 flex flex-col gap-4 rounded-[1.5rem] bg-lime-400 p-6 text-ink sm:flex-row sm:items-center sm:gap-8 lg:p-8">
+        <div className="mt-4 flex flex-col gap-4 rounded-[1.5rem] bg-ink p-6 text-white sm:flex-row sm:items-center sm:gap-8 lg:p-8">
           <span className="font-display text-6xl leading-none font-extrabold tracking-[-0.04em]">UK</span>
-          <p className="font-medium text-ink/80">
-            <strong className="font-extrabold text-ink">Buying from the United Kingdom?</strong> The India–UK trade
+          <p className="font-medium text-white/70">
+            <strong className="font-extrabold text-white">Buying from the United Kingdom?</strong> The India–UK trade
             agreement, in force since 15 July 2026, removes import duty on many engineering goods that meet its origin
             rules. Ask us about your part.
           </p>
@@ -77,7 +77,7 @@ export function GlobalBuyers() {
             {inspectionHighlights.map((p) => (
               <figure key={p.alt} className="relative aspect-[3/4] overflow-hidden rounded-[1.25rem]">
                 <Image src={p.image} alt={p.alt} fill placeholder="blur" sizes="(min-width: 1024px) 18vw, 30vw" className="object-cover" />
-                <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/90 to-transparent p-2 pt-8 font-mono text-[9px] tracking-[0.12em] text-lime-400 uppercase sm:p-3 sm:text-[10px]">
+                <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/90 to-transparent p-2 pt-8 font-mono text-[9px] tracking-[0.12em] text-white/80 uppercase sm:p-3 sm:text-[10px]">
                   Inspected
                 </figcaption>
               </figure>

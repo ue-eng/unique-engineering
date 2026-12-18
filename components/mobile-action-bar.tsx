@@ -9,18 +9,18 @@ export function MobileActionBar() {
     <div className="fixed inset-x-3 bottom-3 z-40 lg:hidden" style={{ paddingBottom: "env(safe-area-inset-bottom)" }}>
       <nav
         aria-label="Quick contact"
-        className="flex overflow-hidden rounded-2xl border border-white/10 bg-brand-950/95 text-white shadow-2xl shadow-brand-950/40 backdrop-blur-lg"
+        className="flex overflow-hidden rounded-2xl border border-white/10 bg-ink/95 text-white shadow-2xl shadow-ink/40 backdrop-blur-lg"
       >
-        <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className={`${item} bg-[#25D366] text-[#073b1c]`}>
+        <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className={`${item} bg-brand-600 text-white`}>
           <WhatsAppIcon className="size-5" />
           WhatsApp
         </a>
         <a href={`tel:${site.phoneE164}`} className={item}>
-          <Phone className="size-5 text-lime-400" aria-hidden />
+          <Phone className="size-5 text-white/70" aria-hidden />
           Call
         </a>
         <a href={mailtoQuote} className={item}>
-          <Mail className="size-5 text-lime-400" aria-hidden />
+          <Mail className="size-5 text-white/70" aria-hidden />
           Email drawing
         </a>
       </nav>

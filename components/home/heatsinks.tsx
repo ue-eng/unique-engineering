@@ -28,7 +28,7 @@ export function Heatsinks() {
   return (
     <section id="heatsinks" className="relative isolate overflow-hidden bg-white py-20 text-ink sm:py-24 lg:py-28">
       <div aria-hidden className="bg-dots absolute inset-0 -z-10 opacity-50 [mask-image:radial-gradient(ellipse_at_right,#000_20%,transparent_70%)]" />
-      <div aria-hidden className="absolute top-1/2 right-0 -z-10 size-[30rem] -translate-y-1/2 rounded-full bg-signal-500/10 blur-3xl" />
+      <div aria-hidden className="absolute top-1/2 right-0 -z-10 size-[30rem] -translate-y-1/2 rounded-full bg-brand-600/[0.07] blur-3xl" />
       <Container className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
         <div data-reveal>
           <Kicker>Specialist product</Kicker>
@@ -42,7 +42,7 @@ export function Heatsinks() {
           <ul className="mt-8 space-y-3">
             {points.map((p) => (
               <li key={p} className="flex gap-3 font-medium text-steel-700">
-                <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-lime-400 text-brand-950">
+                <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-brand-600 text-white">
                   <Check className="size-3.5" strokeWidth={3} aria-hidden />
                 </span>
                 {p}
@@ -74,16 +74,16 @@ export function Heatsinks() {
         </div>
 
         <div data-reveal className="relative">
-          <div className="relative mx-auto max-w-lg rotate-1 rounded-[2rem] border-4 border-white bg-ink p-4 shadow-2xl shadow-brand-950/20 sm:p-8">
-            <div className="flex items-center justify-between font-mono text-[10px] tracking-[0.16em] text-brand-200 uppercase">
+          <div className="relative mx-auto max-w-lg rotate-1 rounded-[2rem] border-4 border-white bg-ink p-4 shadow-2xl shadow-ink/20 sm:p-8">
+            <div className="flex items-center justify-between font-mono text-[10px] tracking-[0.16em] text-white/50 uppercase">
               <span>DWG · HS-001</span>
               <span>Rev A</span>
             </div>
             <HeatsinkHero className="mt-2 w-full" />
-            <div className="grid grid-cols-3 border-t border-white/10 pt-4 font-mono text-[10px] tracking-[0.12em] text-brand-200 uppercase">
+            <div className="grid grid-cols-3 border-t border-white/10 pt-4 font-mono text-[10px] tracking-[0.12em] text-white/50 uppercase">
               <span>Scale 1:1</span>
               <span className="text-center">To your drawing</span>
-              <span className="text-right text-lime-400">Made in India</span>
+              <span className="text-right text-white">Made in India</span>
             </div>
           </div>
         </div>

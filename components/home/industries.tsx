@@ -37,10 +37,10 @@ export function Industries() {
                   className="-z-20 object-cover transition duration-700 group-hover:scale-105"
                 />
                 <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-ink/90 via-ink/30 to-transparent" />
-                <span className="absolute top-4 right-4 flex size-10 items-center justify-center rounded-full bg-white/90 text-ink transition duration-300 group-hover:rotate-45 group-hover:bg-lime-400">
+                <span className="absolute top-4 right-4 flex size-10 items-center justify-center rounded-full bg-white/90 text-ink transition duration-300 group-hover:rotate-45 group-hover:bg-white">
                   <ArrowUpRight className="size-4" aria-hidden />
                 </span>
-                {i === 0 ? <p className="text-xs font-bold tracking-[0.2em] text-lime-400 uppercase">Featured industry</p> : null}
+                {i === 0 ? <p className="text-xs font-bold tracking-[0.2em] text-white/70 uppercase">Featured industry</p> : null}
                 <h3
                   className={cn(
                     "font-display leading-[1.02] font-extrabold tracking-[-0.02em]",
@@ -56,9 +56,9 @@ export function Industries() {
           <li className="hidden lg:block">
             <Link
               href="/industries"
-              className="group flex h-full flex-col justify-between rounded-[1.5rem] bg-lime-400 p-4 text-ink transition hover:bg-lime-300 sm:p-6"
+              className="group flex h-full flex-col justify-between rounded-[1.5rem] bg-brand-600 p-4 text-white transition hover:bg-ink sm:p-6"
             >
-              <span className="flex size-10 items-center justify-center self-end rounded-full bg-ink text-white transition duration-300 group-hover:rotate-45">
+              <span className="flex size-10 items-center justify-center self-end rounded-full bg-white text-ink transition duration-300 group-hover:rotate-45">
                 <ArrowUpRight className="size-4" aria-hidden />
               </span>
               <span>

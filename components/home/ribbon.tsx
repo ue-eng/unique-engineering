@@ -35,7 +35,7 @@ export function Ribbon() {
           {[...processes, ...processes].map((p, i) => (
             <li key={i} className="flex items-center gap-8 sm:gap-12">
               <span>{p}</span>
-              <span className="size-2 rounded-full bg-lime-400" />
+              <span className="size-1.5 rounded-full bg-white/40" />
             </li>
           ))}
         </ul>

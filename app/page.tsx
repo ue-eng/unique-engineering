@@ -7,9 +7,10 @@ import { Industries } from "@/components/home/industries";
 import { FeaturedWork } from "@/components/home/featured-work";
 import { Steps } from "@/components/home/steps";
 import { GlobalBuyers } from "@/components/home/global-buyers";
-import { HomeCta } from "@/components/home/cta-home";
+import { Impact } from "@/components/home/impact";
+import { Why } from "@/components/home/why";
 import { ExportBand } from "@/components/home/export";
-import { ScrollReveal } from "@/components/home/scroll-reveal";
+import { PageMotion } from "@/components/motion";
 
 export default function Home() {
   return (
@@ -17,15 +18,16 @@ export default function Home() {
       <Hero />
       <Intro />
       <Ribbon />
+      <Impact />
       <Segments />
       <Heatsinks />
       <Industries />
       <ExportBand />
       <FeaturedWork />
+      <Why />
       <Steps />
       <GlobalBuyers />
-      <HomeCta />
-      <ScrollReveal />
+      <PageMotion />
     </div>
   );
 }

@@ -38,7 +38,7 @@ export function FeaturedWork() {
                   <span
                     className={cn(
                       "absolute top-3 left-3 rounded-full px-3 py-1 text-[11px] font-bold tracking-[0.12em] uppercase",
-                      w.kind === "Exported" ? "bg-signal-500 text-white" : "bg-lime-400 text-ink",
+                      w.kind === "Exported" ? "bg-brand-600 text-white" : "bg-white text-ink",
                     )}
                   >
                     {w.kind}

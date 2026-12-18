@@ -1,19 +1,7 @@
 import Image from "next/image";
 import milling from "@/assets/home/cnc-milling.jpg";
-import { industries } from "@/content/industries";
-import { footprint } from "@/content/work";
 import { Container } from "@/components/ui";
-import { CountUp } from "./count-up";
 import { BigTitle, Kicker, PillLink } from "./kit";
-import { processes } from "./ribbon";
-
-// Every figure here is counted from the site's own content, so it stays true as the content changes.
-const facts = [
-  { n: industries.length, label: "Industries served" },
-  { n: processes.length, label: "Processes managed, in-house and through approved partners" },
-  { n: footprint.length, label: "Countries our work has reached" },
-  { n: 1, suffix: " day", label: "To reply to your enquiry" },
-];
 
 export function Intro() {
   return (
@@ -46,8 +34,9 @@ export function Intro() {
           </div>
         </div>
 
-        <div data-reveal className="relative lg:col-span-5">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] shadow-2xl shadow-ink/15">
+        <div className="relative lg:col-span-5">
+          <div data-reveal="image" className="relative aspect-[4/5] overflow-hidden rounded-[2rem] shadow-2xl shadow-ink/15">
+            <div data-parallax="0.06" className="absolute inset-0">
             <Image
               src={milling}
               alt="CNC milling machine cutting an aluminium part"
@@ -56,31 +45,15 @@ export function Intro() {
               sizes="(min-width: 1024px) 38vw, 100vw"
               className="object-cover"
             />
+            </div>
           </div>
-          <div className="absolute -bottom-6 left-4 max-w-[16rem] rounded-2xl bg-white p-5 shadow-xl shadow-ink/10 sm:-left-8">
+          <div data-reveal className="absolute -bottom-6 left-4 max-w-[16rem] rounded-2xl bg-white p-5 shadow-xl shadow-ink/10 sm:-left-8">
             <p className="font-display text-3xl font-extrabold tracking-tight text-ink">Build to print</p>
             <p className="mt-1 text-sm font-medium text-steel-600">Prototypes to repeat batches, in steel, stainless and special grades.</p>
           </div>
         </div>
       </Container>
 
-      <Container className="mt-20 lg:mt-28">
-        <div className="flex items-center gap-4">
-          <Kicker>At a glance</Kicker>
-          <span aria-hidden className="h-px flex-1 bg-ink/15" />
-        </div>
-        <dl data-reveal-stagger className="mt-8 grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4">
-          {facts.map((f) => (
-            <div key={f.label} className="flex flex-col-reverse border-l-2 border-ink pl-5">
-              <dt className="mt-3 max-w-[14rem] text-sm leading-snug font-semibold text-steel-600">{f.label}</dt>
-              <dd className="font-display text-6xl leading-none font-extrabold tracking-[-0.04em] text-ink sm:text-7xl">
-                <CountUp to={f.n} />
-                {f.suffix ? <span className="text-3xl sm:text-4xl">{f.suffix}</span> : null}
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </Container>
     </section>
   );
 }

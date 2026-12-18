@@ -153,7 +153,7 @@ export function Segments() {
           </div>
 
           <div key={`text-${s.id}`} className="flex animate-rise flex-col justify-center p-4 sm:p-6 lg:col-span-5 lg:p-12">
-            <p className="text-xs font-bold tracking-[0.2em] text-signal-600 uppercase">
+            <p className="text-xs font-bold tracking-[0.2em] text-brand-600 uppercase">
               {String(active + 1).padStart(2, "0")} / {String(segments.length).padStart(2, "0")}
             </p>
             <h3 className="mt-4 font-display text-3xl leading-[1.02] font-extrabold tracking-[-0.03em] text-ink sm:text-4xl lg:text-5xl">

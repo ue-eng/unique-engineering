@@ -24,7 +24,7 @@ export function HomeCta() {
           <div className="max-w-3xl">
             <Kicker light>Request a quote</Kicker>
             <h2 className="mt-5 font-display text-[2.6rem] leading-[0.95] font-extrabold tracking-[-0.04em] text-white text-balance sm:text-6xl lg:text-7xl">
-              Have a drawing ready? <span className="text-lime-400">Send it today.</span>
+              Have a drawing ready? <span className="text-white/55">Send it today.</span>
             </h2>
             <p className="mt-6 max-w-xl text-lg font-medium text-white/75">
               {site.replyPromise} Tell us the material, quantity and where it needs to go.
@@ -41,10 +41,10 @@ export function HomeCta() {
               </Link>
             </div>
             <div className="mt-8 flex flex-col gap-3 text-sm font-semibold text-white/80 sm:flex-row sm:gap-8">
-              <a href={mailtoQuote} className="inline-flex items-center gap-2 transition hover:text-lime-400">
+              <a href={mailtoQuote} className="inline-flex items-center gap-2 transition hover:text-white">
                 <Mail className="size-4" aria-hidden /> {site.email}
               </a>
-              <a href={`tel:${site.phoneE164}`} className="inline-flex items-center gap-2 transition hover:text-lime-400">
+              <a href={`tel:${site.phoneE164}`} className="inline-flex items-center gap-2 transition hover:text-white">
                 <Phone className="size-4" aria-hidden /> {site.phoneDisplay}
               </a>
             </div>

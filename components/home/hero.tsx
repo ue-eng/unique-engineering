@@ -31,19 +31,25 @@ export function Hero() {
         </>
       }
     >
-      <div className="flex min-h-[calc(100svh-4rem)] flex-col justify-end lg:min-h-[calc(100svh-5rem)]">
-        <Container className="pt-24 pb-8 sm:pb-12 lg:pb-14">
+      <div className="flex min-h-[calc(100svh-5rem)] flex-col justify-end lg:min-h-[calc(100svh-6rem)]">
+        <Container className="max-w-[1600px] pt-16 pb-10 sm:pb-14 lg:px-12 lg:pt-20 lg:pb-16">
           <p className="inline-flex animate-rise items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-[10px] font-bold tracking-[0.12em] text-white uppercase backdrop-blur-md sm:text-[11px] sm:tracking-[0.18em]">
-            <span className="size-1.5 rounded-full bg-lime-400" />
+            <span className="size-1.5 rounded-full bg-white" />
             Build-to-print manufacturer · Vadodara, India
           </p>
 
-          <h1 className="mt-6 animate-rise font-display text-[2.6rem] leading-[0.95] font-extrabold tracking-[-0.03em] text-white uppercase [animation-delay:80ms] sm:text-7xl lg:text-[5.25rem] xl:text-[6rem]">
-            Built to your drawing.
-            <span className="block text-lime-400">Made precisely in India.</span>
+          <h1 className="mt-6 font-display text-[2.6rem] leading-[0.95] font-extrabold tracking-[-0.035em] text-white uppercase sm:text-7xl lg:text-[clamp(4rem,5.9vw,7.25rem)]">
+            <span className="line-mask">
+              <span style={{ animationDelay: "150ms" }}>Built to your drawing.</span>
+            </span>
+            <span className="line-mask">
+              <span className="text-white/55" style={{ animationDelay: "300ms" }}>
+                Made precisely in India.
+              </span>
+            </span>
           </h1>
 
-          <div className="mt-8 grid animate-rise gap-8 [animation-delay:160ms] lg:grid-cols-12 lg:items-end">
+          <div className="mt-8 grid animate-rise gap-8 [animation-delay:550ms] [animation-duration:1s] lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-6">
               <p className="max-w-xl text-base leading-relaxed font-medium text-white/85 sm:text-lg">
                 Fabrication, CNC machining, heatsinks, scrap crushers and special-purpose machines. One accountable
@@ -62,13 +68,13 @@ export function Hero() {
               </div>
               <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold text-white/80">
                 <li className="flex items-center gap-2">
-                  <FileText className="size-4 text-lime-400" aria-hidden /> PDF, STEP, DWG, DXF
+                  <FileText className="size-4 text-white/70" aria-hidden /> PDF, STEP, DWG, DXF
                 </li>
                 <li className="flex items-center gap-2">
-                  <Clock className="size-4 text-lime-400" aria-hidden /> Reply in 1 working day
+                  <Clock className="size-4 text-white/70" aria-hidden /> Reply in 1 working day
                 </li>
                 <li className="flex items-center gap-2">
-                  <Ship className="size-4 text-lime-400" aria-hidden /> Export packing
+                  <Ship className="size-4 text-white/70" aria-hidden /> Export packing
                 </li>
               </ul>
             </div>
@@ -85,7 +91,7 @@ export function Hero() {
                     </div>
                     <p className="flex items-center justify-between gap-2 px-1.5 pt-2.5 pb-1 text-sm font-bold text-white">
                       {s.label}
-                      <ArrowUpRight className="size-4 shrink-0 text-lime-400 transition group-hover:rotate-45" aria-hidden />
+                      <ArrowUpRight className="size-4 shrink-0 text-white/70 transition group-hover:rotate-45" aria-hidden />
                     </p>
                   </Link>
                 </li>

@@ -12,7 +12,7 @@ export function Kicker({ children, light = false }: { children: ReactNode; light
         light ? "text-white/80" : "text-ink/70",
       )}
     >
-      <span aria-hidden className="size-2 bg-signal-500" />
+      <span aria-hidden className={cn("h-0.5 w-6", light ? "bg-white" : "bg-brand-600")} />
       {children}
     </p>
   );
@@ -52,8 +52,8 @@ export function PillLink({
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       className={cn(
         "group inline-flex h-13 items-center gap-3 rounded-full py-1.5 pr-1.5 pl-6 text-[15px] font-bold whitespace-nowrap transition duration-300",
-        tone === "ink" && "bg-ink text-white hover:bg-brand-700",
-        tone === "light" && "bg-white text-ink hover:bg-lime-300",
+        tone === "ink" && "bg-ink text-white hover:bg-brand-600",
+        tone === "light" && "bg-white text-ink hover:bg-white/85",
         tone === "outline" && "border-2 border-ink/80 text-ink hover:bg-ink hover:text-white",
         className,
       )}
@@ -62,9 +62,9 @@ export function PillLink({
       <span
         className={cn(
           "flex size-10 items-center justify-center rounded-full transition duration-300 group-hover:rotate-45",
-          tone === "ink" && "bg-lime-400 text-ink",
+          tone === "ink" && "bg-white text-ink",
           tone === "light" && "bg-ink text-white",
-          tone === "outline" && "bg-ink text-white group-hover:bg-lime-400 group-hover:text-ink",
+          tone === "outline" && "bg-ink text-white group-hover:bg-white group-hover:text-ink",
         )}
       >
         <ArrowUpRight className="size-4" aria-hidden />

@@ -36,16 +36,16 @@ export function HeatsinkMini({ className }: { className?: string }) {
   const { base, finFaces } = faces(g, iso);
   return (
     <svg viewBox="0 0 140 140" className={className} aria-hidden fill="none" stroke="currentColor" strokeWidth={1.2} strokeLinejoin="round">
-      <polygon points={poly(base.top)} fill="#d4e86f" />
+      <polygon points={poly(base.top)} fill="#c9c4f0" />
       {finFaces.map((f, i) => (
         <g key={i}>
-          <polygon points={poly(f.side)} fill="#bfdb3a" />
-          <polygon points={poly(f.end)} fill="#8aa811" />
-          <polygon points={poly(f.top)} fill="#e7f2b0" />
+          <polygon points={poly(f.side)} fill="#a49ee0" />
+          <polygon points={poly(f.end)} fill="#3a3184" />
+          <polygon points={poly(f.top)} fill="#e4e1f7" />
         </g>
       ))}
-      <polygon points={poly(base.front)} fill="#aacb1c" />
-      <polygon points={poly(base.right)} fill="#8aa811" />
+      <polygon points={poly(base.front)} fill="#4e45a3" />
+      <polygon points={poly(base.right)} fill="#3a3184" />
     </svg>
   );
 }
@@ -71,8 +71,8 @@ export function HeatsinkHero({ className }: { className?: string }) {
           <stop offset="1" stopColor="#241f57" />
         </linearGradient>
         <linearGradient id="hs-heat" x1="0" y1="1" x2="0" y2="0">
-          <stop offset="0" stopColor="#ee7d22" stopOpacity="0.9" />
-          <stop offset="1" stopColor="#ee7d22" stopOpacity="0" />
+          <stop offset="0" stopColor="#a49ee0" stopOpacity="0.9" />
+          <stop offset="1" stopColor="#a49ee0" stopOpacity="0" />
         </linearGradient>
       </defs>
 
@@ -86,7 +86,7 @@ export function HeatsinkHero({ className }: { className?: string }) {
         })}
       </g>
 
-      <g stroke="#bfdb3a" strokeWidth={1.1} strokeLinejoin="round">
+      <g stroke="#a49ee0" strokeWidth={1.1} strokeLinejoin="round">
         <polygon points={poly(base.top)} fill="#2f2870" {...draw} />
         {finFaces.map((f, i) => (
           <g key={i}>
@@ -104,7 +104,7 @@ export function HeatsinkHero({ className }: { className?: string }) {
         <line x1={d1a[0]} y1={d1a[1]} x2={d1b[0]} y2={d1b[1]} strokeDasharray="4 3" />
         <line x1={d2a[0]} y1={d2a[1]} x2={d2b[0]} y2={d2b[1]} strokeDasharray="4 3" />
       </g>
-      <g fill="#bfdb3a" fontFamily="var(--font-mono)" fontSize="11" letterSpacing="1.5">
+      <g fill="#a49ee0" fontFamily="var(--font-mono)" fontSize="11" letterSpacing="1.5">
         <text x={(d1a[0] + d1b[0]) / 2 - 30} y={(d1a[1] + d1b[1]) / 2 + 22}>
           LENGTH
         </text>

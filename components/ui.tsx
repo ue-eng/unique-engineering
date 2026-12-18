@@ -14,10 +14,10 @@ export function Eyebrow({ children, tone = "light" }: { children: ReactNode; ton
     <p
       className={cn(
         "inline-flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.18em]",
-        tone === "dark" ? "text-lime-400" : "text-brand-600",
+        tone === "dark" ? "text-white/70" : "text-brand-600",
       )}
     >
-      <span aria-hidden className={cn("h-px w-6", tone === "dark" ? "bg-lime-400" : "bg-signal-500")} />
+      <span aria-hidden className={cn("h-px w-6", tone === "dark" ? "bg-white/60" : "bg-brand-600")} />
       {children}
     </p>
   );
@@ -73,8 +73,8 @@ type ButtonProps = {
 const buttonBase =
   "group inline-flex items-center justify-center gap-2 rounded-full font-semibold transition duration-200 active:scale-[0.98] whitespace-nowrap";
 const buttonVariants = {
-  primary: "bg-lime-400 text-brand-950 hover:bg-lime-300 shadow-[0_8px_24px_-8px_rgba(170,203,28,0.6)]",
-  secondary: "bg-brand-600 text-white hover:bg-brand-700",
+  primary: "bg-ink text-white hover:bg-brand-600",
+  secondary: "bg-brand-600 text-white hover:bg-ink",
   ghost: "border border-current/20 text-current hover:bg-current/5",
   whatsapp: "bg-[#25D366] text-[#073b1c] hover:brightness-105",
 };
