@@ -77,7 +77,7 @@ export function SiteHeader() {
     <>
       {/* A plain white bar: logo on the left, uppercase links on the right. */}
       <header className="sticky top-0 z-50 border-b border-ink/10 bg-white">
-        <div className="mx-auto flex h-20 max-w-[1600px] items-center justify-between gap-6 px-5 sm:px-8 lg:h-24 lg:px-12">
+        <div className="mx-auto flex h-20 w-full max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:h-24 lg:px-8">
           <Link
             href="/"
             aria-label={`${site.name} home`}
@@ -91,14 +91,14 @@ export function SiteHeader() {
           </Link>
 
           <nav aria-label="Main" className="hidden h-full min-[1150px]:block">
-            <ul className="flex h-full items-center gap-2 xl:gap-4">
+            <ul className="flex h-full items-center gap-6 xl:gap-8">
               {items.map((item) => (
                 <li key={item.href} className="h-full">
                   <Link
                     href={item.href}
                     onClick={(e) => onItem(e, item.href)}
                     aria-current={isActive(item.href) ? "true" : undefined}
-                    className="group relative flex h-full items-center px-2 text-[15px] font-medium tracking-[0.02em] text-ink uppercase xl:text-[17px] transition-colors hover:text-brand-600"
+                    className="group relative flex h-full items-center text-[13px] font-medium tracking-[0.06em] text-ink uppercase transition-colors xl:text-sm hover:text-brand-600"
                   >
                     {item.label}
                     <span
